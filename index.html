@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zeeshan Clothing — Premium Casuals</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">ZG</div>
+        <div>
+          <div class="site-title">Zeeshan Clothing</div>
+          <div class="tag">Modern • Comfortable • Local</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Premium casual wear for everyday life</h1>
+          <p>Comfortable fabrics, modern cuts, and timeless colors. Free shipping on orders above PKR 5,000.</p>
+          <a class="btn" href="#products">Shop the Collection</a>
+        </div>
+        <div class="hero-image">
+          <img src="images/shirt-1.png" alt="Featured product">
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="container products">
+      <h2>Featured Products</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="images/shirt-1.png" alt="Classic Tee">
+          <div class="meta">
+            <h3>Classic White Tee</h3>
+            <p class="muted">Lightweight cotton — everyday essential</p>
+            <div class="row">
+              <div class="price">PKR 1,299</div>
+              <button class="btn small add" data-id="1">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/shirt-2.png" alt="Linen Shirt">
+          <div class="meta">
+            <h3>Linen Summer Shirt</h3>
+            <p class="muted">Breathable linen for hot days</p>
+            <div class="row">
+              <div class="price">PKR 2,599</div>
+              <button class="btn small add" data-id="2">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/shirt-3.png" alt="Hoodie">
+          <div class="meta">
+            <h3>Everyday Hoodie</h3>
+            <p class="muted">Cozy fit, soft inside</p>
+            <div class="row">
+              <div class="price">PKR 3,499</div>
+              <button class="btn small add" data-id="3">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>About Zeeshan Clothing</h2>
+      <p class="muted">We design comfortable, durable clothing with a focus on fabric quality and fit. Made locally with care.</p>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h2>Contact</h2>
+      <p class="muted">Email: hello@zeeshanclothing.com • Phone: +92 300 0000000</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2025 Zeeshan Clothing — All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Simple add-to-cart placeholder (localStorage-backed)
+    const buttons = document.querySelectorAll('.add');
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.id;
+      let cart = JSON.parse(localStorage.getItem('zc_cart') || '[]');
+      const found = cart.find(x=> x.id==id);
+      if(found) found.qty++;
+      else cart.push({id: Number(id), qty:1});
+      localStorage.setItem('zc_cart', JSON.stringify(cart));
+      alert('Added to cart');
+    }));
+  </script>
+</body>
+</html>
